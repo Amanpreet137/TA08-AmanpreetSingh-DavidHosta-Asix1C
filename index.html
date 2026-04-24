@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <title>EcoITB Dashboard | Professional Sustainability Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="main-header">
+            <div class="logo">Eco<span>ITB</span> Pro</div>
+            <nav class="year-nav">
+                <button onclick="canviarAny(2026)" id="btn2026" class="active">Current 2026</button>
+                <button onclick="canviarAny(2027)" id="btn2027">Transition 2027</button>
+                <button onclick="canviarAny(2028)" id="btn2028">Goal 2028 (-30%)</button>
+            </nav>
+        </header>
+
+        <main class="dashboard-grid">
+            <section class="stats-overview" id="gridCalculs"></section>
+
+            <section class="card impact-analysis">
+                <div class="card-header">
+                    <h3>🌱 Balanç de Sostenibilitat Avançat</h3>
+                    <span class="ai-badge">AI ANALYSIS ACTIVE</span>
+                </div>
+                <div class="impact-stats">
+                    <div class="stat-item">
+                        <span>Estalvi Econòmic</span>
+                        <strong id="roiEuro">0.00 €</strong>
+                    </div>
+                    <div class="stat-item">
+                        <span>CO2 Evitat</span>
+                        <strong id="co2Saved">0.0 kg</strong>
+                    </div>
+                    <div class="stat-item">
+                        <span>Arbres Equivalents</span>
+                        <strong id="treesPlanted">0</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card chart-section">
+                <div class="canvas-container">
+                    <canvas id="graficaMensual"></canvas>
+                </div>
+            </section>
+
+            <section class="card simulator-section">
+                <div class="sim-header">
+                    <h3>Simulador d'Impacte Directe</h3>
+                    <div class="total-saving">Estalvi Total: <span id="valPct">0%</span></div>
+                </div>
+                <div class="options-grid">
+                    <label class="opt-card"><input type="checkbox" id="solar" onchange="actualitzarTot()"><span>Solar Panels (-15%)</span></label>
+                    <label class="opt-card"><input type="checkbox" id="virtual" onchange="actualitzarTot()"><span>Virtualization (-22%)</span></label>
+                    <label class="opt-card"><input type="checkbox" id="led" onchange="actualitzarTot()"><span>LED Lighting (-10%)</span></label>
+                    <label class="opt-card"><input type="checkbox" id="clima" onchange="actualitzarTot()"><span>AC A+++ (-12%)</span></label>
+                    <label class="opt-card"><input type="checkbox" id="iot" onchange="actualitzarTot()"><span>IoT Sensors (-10%)</span></label>
+                    <label class="opt-card"><input type="checkbox" id="aeradors" onchange="actualitzarTot()"><span>Aerators (-15%)</span></label>
+                    <label class="opt-card"><input type="checkbox" id="paper" onchange="actualitzarTot()"><span>Zero Paper (-30%)</span></label>
+                    <label class="opt-card"><input type="checkbox" id="refurbished" onchange="actualitzarTot()"><span>Refurbished (-10%)</span></label>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="calculadora.js"></script>
+</body>
+</html>
